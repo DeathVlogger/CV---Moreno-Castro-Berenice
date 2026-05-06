@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Profesional - Berenice Moreno Castro</title>
+    <style>
+        /* =========================================
+           1. ESTILOS GENERALES
+        ========================================= */
+        :root {
+            --primary-color: #d694a5;
+            --secondary-color: #d694a5;
+            --text-main: #2d3748;
+            --text-light: #4a5568;
+            --bg-page: #fff0f3;
+            --bg-cv: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+        }
+
+        /* =========================================
+           2. ANIMACIÓN DE CARGA
+        ========================================= */
+        .loader-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: var(--bg-page);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+        }
+
+        .wrapper {
+            width: 200px;
+            height: 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .circle {
+            width: 20px;
+            height: 20px;
+            position: absolute;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            left: 15%;
+            transform-origin: 50%;
+            animation: circle7124 .5s alternate infinite ease;
+        }
+
+        @keyframes circle7124 {
+            0% { top: 60px; height: 5px; border-radius: 50px 50px 25px 25px; transform: scaleX(1.7); }
+            40% { height: 20px; border-radius: 50%; transform: scaleX(1); }
+            100% { top: 0%; }
+        }
+
+        .circle:nth-child(2) { left: 45%; animation-delay: .2s; }
+        .circle:nth-child(3) { left: auto; right: 15%; animation-delay: .3s; }
+
+        .shadow {
+            width: 20px;
+            height: 4px;
+            border-radius: 50%;
+            background-color: rgba(0,0,0,0.2);
+            position: absolute;
+            top: 62px;
+            transform-origin: 50%;
+            z-index: -1;
+            left: 15%;
+            filter: blur(1px);
+            animation: shadow046 .5s alternate infinite ease;
+        }
+
+        @keyframes shadow046 {
+            0% { transform: scaleX(1.5); }
+            40% { transform: scaleX(1); opacity: .7; }
+            100% { transform: scaleX(.2); opacity: .4; }
+        }
+
+        .shadow:nth-child(4) { left: 45%; animation-delay: .2s; }
+        .shadow:nth-child(5) { left: auto; right: 15%; animation-delay: .3s; }
+
+        .loader-container.oculto {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* =========================================
+           3. ESTILOS DEL CV PROFESIONAL
+        ========================================= */
+        .cv-container {
+            width: 100%;
+            max-width: 900px;
+            background-color: var(--bg-cv);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border-radius: 8px;
+            overflow: hidden;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .cv-container.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            padding: 40px;
+            background-color: var(--primary-color);
+            color: white;
+            border-bottom: 5px solid #e1b1bc;
+        }
+
+        .profile-pic {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            margin-right: 35px;
+            background-color: #fce7eb;
+            flex-shrink: 0;
+        }
+
+        .header-text { flex-grow: 1; }
+        .header-text h1 { margin: 0; font-size: 2.5em; letter-spacing: 1px; font-weight: 600; }
+        .header-text h2 { margin: 5px 0 15px 0; font-size: 1.1em; font-weight: 400; color: #f8e5e9; }
+
+        .contact-info { display: flex; flex-direction: column; gap: 8px; font-size: 0.95em; }
+        .contact-info-row { display: flex; flex-wrap: wrap; gap: 15px; }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: white;
+            color: var(--primary-color);
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .download-btn:hover { background-color: #f8e5e9; transform: translateY(-2px); }
+
+        .cv-body {
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+
+        h3.section-title {
+            color: var(--primary-color);
+            font-size: 1.3em;
+            border-bottom: 2px solid #fce7eb;
+            padding-bottom: 8px;
+            margin-top: 0;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .item { margin-bottom: 25px; }
+        .item-title { font-weight: 600; color: var(--text-main); font-size: 1.05em; margin: 0; }
+        .item-subtitle { font-style: italic; color: var(--secondary-color); font-size: 0.9em; margin: 0 0 8px 0; }
+        .item-desc { font-size: 0.9em; line-height: 1.5; color: var(--text-light); }
+        .item-desc ul { padding-left: 20px; }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; text-align: center; }
+            .profile-pic { margin-right: 0; margin-bottom: 20px; }
+            .cv-body { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Contenedor de Carga -->
+    <div class="loader-container" id="loaderContainer">
+        <div class="wrapper">
+            <div class="circle"></div>
+            <div class="circle"></div>
+            <div class="circle"></div>
+            <div class="shadow"></div>
+            <div class="shadow"></div>
+            <div class="shadow"></div>
+        </div>
+    </div>
+
+    <div class="cv-container" id="cvContainer">
+        
+        <header>
+            <img src="tu-foto.jpg" alt="Berenice Moreno Castro" class="profile-pic">
+            <div class="header-text">
+                <h1>Berenice Moreno Castro</h1>
+                <h2>Licenciada en Pedagogía | Asistente Educativo</h2>
+                <div class="contact-info">
+                    <div class="contact-info-row">
+                        <span>📞 55-49-46-48-15</span>
+                        <span>✉️ lic.moreno.berenice@gmail.com</span>
+                    </div>
+                    <div class="contact-info-row">
+                        <span>🔗 www.linkedin.com/in/berenice-moreno-castro</span>
+                    </div>
+                    <span>📍 Calle Torre las Cruces, Sta. María Guadalupe las Torres. 54743 Cuautitlán Izcalli, Méx.</span>
+                </div>
+                <a href="Documentación_Berenice_Moreno_Castro.pdf" download class="download-btn">
+                    📥 Descargar Documentacion (PDF)
+                </a>
+            </div>
+        </header>
+
+        <div class="cv-body">
+            <div class="main-column">
+                <h3 class="section-title">Perfil Profesional</h3>
+                <p class="item-desc">
+                    Licenciada en Pedagogía con sólida formación en el diseño e implementación de programas educativos y estrategias de aprendizaje significativo. Especialista en el manejo de grupos, atención oportuna de conflictos emocionales y aplicación de protocolos de seguridad escolar. Poseo experiencia en prácticas docentes a nivel primaria y en el desarrollo de actividades lúdicas y narrativas para fomentar el interés del alumno. Profesional empática, organizada y comprometida con la creación de entornos escolares seguros y estimulantes.
+                </p>
+
+                <h3 class="section-title">Experiencia Profesional</h3>
+                <div class="item">
+                    <p class="item-title">Servicio Social | Instituto Tepeyac</p>
+                    <p class="item-subtitle">06 de mayo a 06 de noviembre de 2025</p>
+                    <div class="item-desc">
+                        <ul>
+                            <li><strong>Atención y Seguridad Estudiantil:</strong> Aplicación de protocolos de seguridad en la entrega de alumnos y acompañamiento en la resolución de conflictos emocionales.</li>
+                            <li><strong>Gestión de Grupos y Convivencia:</strong> Ejecución de dinámicas de integración grupal y actividades lúdicas para fomentar un ambiente escolar positivo.</li>
+                            <li><strong>Apoyo Pedagógico y Didáctico:</strong> Diseño de materiales visuales y ejecución de programas educativos adaptados a nivel Primaria y Preparatoria.</li>
+                            <li><strong>Administración Escolar:</strong> Control de incidencias (asistencia/puntualidad), gestión de expedientes y aplicación de pruebas psicopedagógicas de admisión.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3 class="section-title">Formación y Proyectos Académicos</h3>
+                <div class="item">
+                    <p class="item-title">Licenciatura en Pedagogía</p>
+                    <p class="item-subtitle">Universidad de Ciencias Médicas y Administrativas | 2022 a 2025</p>
+                    <div class="item-desc">
+                        <ul>
+                            <li><strong>Innovación Educativa:</strong> Implementación de clases en línea y proyectos de narrativa lúdica (cuento actuado) para mejorar el aprendizaje significativo.</li>
+                            <li><strong>Diseño de Talleres Especializados:</strong>
+                                <ul>
+                                    <li>a. Empoderamiento Femenino: Desarrollo de estrategias para el fortalecimiento de la identidad.</li>
+                                    <li>b. Apoyo Emocional: Intervención pedagógica para mujeres en sectores vulnerables.</li>
+                                    <li>c. Educación Inclusiva: Colaboración en campamento de actividades adaptadas para niños con discapacidad.</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3 class="section-title">Formación Complementaria y Logros</h3>
+                <div class="item">
+                    <div class="item-desc">
+                        <ul>
+                            <li><strong>Congreso Psicopedagógico:</strong> Actualización en la Nueva Escuela Mexicana e integración de la IA en procesos educativos.</li>
+                            <li><strong>Estrategias de Mediación Estudiantil:</strong> Desarrollo de técnicas para la resolución de conflictos y fomento de la sana convivencia escolar.</li>
+                            <li><strong>Optimización de Protocolos:</strong> Mejora en los procesos de seguridad para la entrega de alumnos y gestión eficiente de expedientes digitales.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="side-column">
+                <h3 class="section-title">Habilidades Clave</h3>
+                <div class="item">
+                    <p class="item-title" style="font-size: 0.9em;">Diseño de Material Didáctico</p>
+                    <p class="item-desc">Creación de recursos visuales y actividades interactivas mediante el uso avanzado de Canva y herramientas digitales.</p>
+                </div>
+                <div class="item">
+                    <p class="item-title" style="font-size: 0.9em;">Narrativa Lúdica y Cuento Actuado</p>
+                    <p class="item-desc">Capacidad para captar la atención de grupos mediante técnicas de expresión creativa y dinámicas lúdicas.</p>
+                </div>
+                <div class="item">
+                    <p class="item-title" style="font-size: 0.9em;">Adaptabilidad</p>
+                    <p class="item-desc">Flexibilidad para trabajar en entornos educativos cambiantes y modalidades de educación a distancia.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const loaderContainer = document.getElementById('loaderContainer');
+        const cvContainer = document.getElementById('cvContainer');
+
+        setTimeout(function() {
+            loaderContainer.classList.add('oculto');
+            setTimeout(function() {
+                loaderContainer.style.display = 'none';
+                cvContainer.classList.add('visible');
+            }, 500);
+        }, 3000);
+    </script>
+
+</body>
+</html>
